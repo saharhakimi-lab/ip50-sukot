@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>מבדק מסכם תקשורת רשתות (50 שאלות) | מורים: סהר & ענאן</title>
+<title>מבדק מסכם תקשורת רשתות (50 שאלות) | המורה סהר</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@600;700;800;900&family=Varela+Round&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,282 +14,632 @@
   --panel:#FFFDF7;
   --panel2:#EFE6D5;
   --border:#D8CDA8;
-  --text:#1F2937; --muted:#4B5563; --muted2:#6B7280;
+  --text:#1F2937;
+  --muted:#4B5563;
+  --muted2:#6B7280;
   --stick:#1D4ED8;
-  --ok:#059669; --bad:#DC2626;
+  --ok:#059669;
+  --bad:#DC2626;
   --radius:16px;
   --radius-md:12px;
-  --soft-blue: #eff6ff;
-  --primary-blue: #2563eb;
+  --soft-blue:#eff6ff;
+  --primary-blue:#2563eb;
 }
+
 *{box-sizing:border-box;}
+
+html{
+  direction:rtl;
+}
+
 body{
-  margin:0; background:var(--bg); color:var(--text);
-  font-family:'Heebo', sans-serif; line-height:1.7;
-  padding-bottom:140px; font-size: 18px;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Heebo', sans-serif;
+  line-height:1.7;
+  padding-bottom:140px;
+  font-size:18px;
+  direction:rtl;
+  text-align:start;
+}
+
+/* ============ BiDi / LTR / RTL RULES ============ */
+bdi{
+  unicode-bidi:isolate;
+}
+
+bdi[dir="ltr"]{
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+
+bdi[dir="auto"]{
+  unicode-bidi:isolate;
+}
+
+.ltr-tech{
+  direction:ltr;
+  unicode-bidi:isolate;
+  display:inline;
+  font-family:'Fira Code', monospace;
+  font-size:0.91em;
+  font-weight:500;
+}
+
+.ltr-en{
+  direction:ltr;
+  unicode-bidi:isolate;
+  display:inline;
+  font-family:'Heebo', sans-serif;
+}
+
+.ltr-nowrap{
+  white-space:nowrap;
+}
+
+.code-block, code, pre, .eng, .mono{
+  font-family:'Fira Code', monospace;
+  direction:ltr;
+  unicode-bidi:isolate;
+  text-align:left;
+}
+
+.code-block, pre{
+  display:block;
+}
+
+code, .eng, .mono{
+  display:inline;
 }
 
 /* ============ TOP NAV ============ */
-.top-nav {
-  max-width: 1150px;
-  margin: 15px auto 10px;
-  padding: 0 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+.top-nav{
+  max-width:1150px;
+  margin:15px auto 10px;
+  padding:0 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  direction:rtl;
 }
 
-.subject-badge {
-  background: #e0f2fe;
-  color: #0369a1;
-  padding: 8px 18px;
-  border-radius: 30px;
-  font-family: 'Rubik', sans-serif;
-  font-weight: 800;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 2px 6px rgba(3, 105, 161, 0.1);
+.subject-badge{
+  background:#e0f2fe;
+  color:#0369a1;
+  padding:8px 18px;
+  border-radius:30px;
+  font-family:'Rubik', sans-serif;
+  font-weight:800;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 2px 6px rgba(3, 105, 161, 0.1);
+  direction:rtl;
 }
 
-.nav-left-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+.nav-left-group{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  direction:rtl;
 }
 
-.excel-btn {
-  background: #10b981;
-  color: white;
-  padding: 8px 18px;
-  border-radius: 30px;
-  font-family: 'Rubik', sans-serif;
-  font-weight: 800;
-  font-size: 14px;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
-  transition: all 0.2s ease;
+.excel-btn{
+  background:#10b981;
+  color:white;
+  padding:8px 18px;
+  border-radius:30px;
+  font-family:'Rubik', sans-serif;
+  font-weight:800;
+  font-size:14px;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  box-shadow:0 2px 8px rgba(16, 185, 129, 0.25);
+  transition:all 0.2s ease;
+  direction:rtl;
 }
 
-.excel-btn:hover {
-  background: #059669;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+.excel-btn:hover{
+  background:#059669;
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(16, 185, 129, 0.35);
 }
 
-.list-btn {
-  background: #6366f1;
-  color: white;
-  padding: 8px 18px;
-  border-radius: 30px;
-  font-family: 'Rubik', sans-serif;
-  font-weight: 800;
-  font-size: 14px;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
-  transition: all 0.2s ease;
+.list-btn{
+  background:#6366f1;
+  color:white;
+  padding:8px 18px;
+  border-radius:30px;
+  font-family:'Rubik', sans-serif;
+  font-weight:800;
+  font-size:14px;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  box-shadow:0 2px 8px rgba(99, 102, 241, 0.25);
+  transition:all 0.2s ease;
+  direction:rtl;
 }
 
-.list-btn:hover {
-  background: #4f46e5;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+.list-btn:hover{
+  background:#4f46e5;
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(99, 102, 241, 0.35);
 }
 
-.brand-badge {
-  background: var(--stick);
-  color: white;
-  padding: 8px 18px;
-  border-radius: 30px;
-  font-family: 'Rubik', sans-serif;
-  font-weight: 800;
-  font-size: 14px;
+.brand-badge{
+  background:var(--stick);
+  color:white;
+  padding:8px 18px;
+  border-radius:30px;
+  font-family:'Rubik', sans-serif;
+  font-weight:800;
+  font-size:14px;
+  direction:rtl;
 }
 
 /* ============ HELPER DROPDOWN ============ */
-.dropdown {
-  position: relative;
-  display: inline-block;
+.dropdown{
+  position:relative;
+  display:inline-block;
 }
 
-.dropbtn {
-  background: linear-gradient(135deg, #10b981, #059669);
-  color: white;
-  border: none;
-  padding: 8px 18px;
-  border-radius: 30px;
-  font-family: 'Rubik', sans-serif;
-  font-weight: 800;
-  font-size: 14px;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
-  transition: transform 0.2s ease;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.dropbtn{
+  background:linear-gradient(135deg, #10b981, #059669);
+  color:white;
+  border:none;
+  padding:8px 18px;
+  border-radius:30px;
+  font-family:'Rubik', sans-serif;
+  font-weight:800;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 2px 8px rgba(16, 185, 129, 0.25);
+  transition:transform 0.2s ease;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  direction:rtl;
 }
 
-.dropbtn:hover {
-  transform: translateY(-2px);
+.dropbtn:hover{
+  transform:translateY(-2px);
 }
 
-.dropdown-content {
-  display: none;
-  position: absolute;
-  top: 100%;
-  margin-top: 6px;
-  right: 0;
-  background-color: #ffffff;
-  min-width: 200px;
-  box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  z-index: 100;
-  overflow: hidden;
+.dropdown-content{
+  display:none;
+  position:absolute;
+  top:100%;
+  margin-top:6px;
+  inset-inline-start:0;
+  min-width:200px;
+  max-width:calc(100vw - 48px);
+  background-color:#ffffff;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  border-radius:var(--radius-md);
+  border:1px solid var(--border);
+  z-index:100;
+  overflow:hidden;
+  direction:rtl;
 }
 
-.dropdown.open .dropdown-content {
-  display: block;
+.dropdown.open .dropdown-content{
+  display:block;
 }
 
-.dropdown-content a {
-  color: var(--text);
-  padding: 12px 16px;
-  text-decoration: none;
-  display: block;
-  font-family: 'Rubik', sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  transition: background 0.2s ease;
-  border-bottom: 1px solid #f1f5f9;
-  cursor: pointer;
+.dropdown-content a{
+  color:var(--text);
+  padding:12px 16px;
+  text-decoration:none;
+  display:block;
+  font-family:'Rubik', sans-serif;
+  font-weight:700;
+  font-size:14px;
+  transition:background 0.2s ease;
+  border-bottom:1px solid #f1f5f9;
+  cursor:pointer;
+  text-align:start;
 }
 
-.dropdown-content a:last-child {
-  border-bottom: none;
+.dropdown-content a:last-child{
+  border-bottom:none;
 }
 
-.dropdown-content a:hover {
-  background-color: var(--soft-blue);
-  color: var(--primary-blue);
+.dropdown-content a:hover{
+  background-color:var(--soft-blue);
+  color:var(--primary-blue);
 }
 
-.code-block, code, pre, .eng, .mono, span[dir="ltr"] {
-  font-family: 'Fira Code', monospace;
-  direction: ltr;
-  text-align: left;
-  display: inline-block;
-  unicode-bidi: embed;
+/* ============ LAYOUT & TYPOGRAPHY ============ */
+.wrap{
+  max-width:1150px;
+  margin:0 auto;
+  padding:0 24px;
 }
-.wrap{max-width:1150px; margin:0 auto; padding:0 24px;}
-h1,h2,h3{font-weight:700; margin:0 0 10px;}
-p{margin:0 0 14px; color:var(--muted); font-size: 18px;}
-.progressbar{position:sticky; top:0; z-index:40; background:rgba(245,239,224,0.95); backdrop-filter:blur(8px); border-bottom:2px solid var(--border); padding:16px 24px;}
-.progressbar-inner{max-width:1150px; margin:0 auto; display:flex; align-items:center; gap:16px;}
-.progressbar-title{font-weight:700; font-size:18px; white-space:nowrap; color:var(--text);}
-.steps{display:flex; gap:4px; flex:1;}
-.step{flex:1; height:8px; border-radius:4px; background:#D8CDA8; position:relative; overflow:hidden;}
-.step.done{background:var(--ok);}
-.progress-pct{font-size:15px; color:var(--muted); font-family:'Fira Code',monospace; font-weight:bold; white-space:nowrap;}
-header.hero{padding:40px 0 30px; border-bottom:2px solid var(--border);}
-.hero-content{display:flex; align-items:center; justify-content:space-between; gap:28px;}
+
+h1,h2,h3{
+  font-weight:700;
+  margin:0 0 10px;
+}
+
+p{
+  margin:0 0 14px;
+  color:var(--muted);
+  font-size:18px;
+}
+
+.progressbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(245,239,224,0.95);
+  backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--border);
+  padding:16px 24px;
+  direction:rtl;
+}
+
+.progressbar-inner{
+  max-width:1150px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.progressbar-title{
+  font-weight:700;
+  font-size:18px;
+  white-space:nowrap;
+  color:var(--text);
+  direction:rtl;
+  text-align:start;
+}
+
+.steps{
+  display:flex;
+  gap:4px;
+  flex:1;
+}
+
+.step{
+  flex:1;
+  height:8px;
+  border-radius:4px;
+  background:#D8CDA8;
+  position:relative;
+  overflow:hidden;
+}
+
+.step.done{
+  background:var(--ok);
+}
+
+.progress-pct{
+  font-size:15px;
+  color:var(--muted);
+  font-family:'Fira Code', monospace;
+  font-weight:700;
+  white-space:nowrap;
+  direction:ltr;
+  unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;
+}
+
+header.hero{
+  padding:40px 0 30px;
+  border-bottom:2px solid var(--border);
+}
+
+.hero-content{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+}
+
 .crazy-avatar{
-  width:120px; height:120px; border-radius:50%;
+  width:120px;
+  height:120px;
+  border-radius:50%;
   border:4px solid var(--stick);
   box-shadow:0 0 25px rgba(29,78,216,0.3);
-  object-fit:cover; flex-shrink:0;
+  object-fit:cover;
+  flex-shrink:0;
   animation:crazySpin 8s linear infinite;
 }
-@keyframes crazySpin {
-  0% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.08); }
-  100% { transform: rotate(360deg) scale(1); }
+
+@keyframes crazySpin{
+  0%{transform:rotate(0deg) scale(1);}
+  50%{transform:rotate(180deg) scale(1.08);}
+  100%{transform:rotate(360deg) scale(1);}
 }
+
 @media(max-width:720px){
   .hero-content{flex-direction:column-reverse; align-items:flex-start;}
   .crazy-avatar{width:85px; height:85px;}
-  .top-nav { flex-direction: column; align-items: stretch; }
-  .nav-left-group { justify-content: center; }
-  .subject-badge { justify-content: center; }
+  .top-nav{flex-direction:column; align-items:stretch;}
+  .nav-left-group{justify-content:center;}
+  .subject-badge{justify-content:center;}
+  .progressbar-title{font-size:15px;}
 }
-.eyebrow{display:inline-block; font-family:'Fira Code',monospace; font-size:14px; letter-spacing:1px; color:var(--stick); background:rgba(29,78,216,0.12); border:1px solid rgba(29,78,216,0.3); padding:6px 16px; border-radius:20px; margin-bottom:14px; direction:ltr; font-weight:600;}
-h1.title{font-size:40px; margin-bottom:12px; color:var(--text);}
-h1.title b{color:var(--stick); font-weight: inherit;}
-.student-card {
-  background: var(--panel);
-  border: 2px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  margin-top: 25px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-}
-.teacher-note {
-  background: #FEF3C7;
-  border-right: 5px solid #F59E0B;
-  padding: 16px 20px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-  font-size: 17px;
-  color: #78350F;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-.modal-btn {
-  background: #2563EB;
-  color: white;
-  font-weight: bold;
-  padding: 12px 24px;
-  border-radius: 12px;
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.2s;
-  box-shadow: 0 4px 10px rgba(37,99,235,0.3);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: 'Heebo', sans-serif;
-  font-size: 17px;
-}
-.modal-btn:hover { background: #1D4ED8; transform: translateY(-2px); color: white; }
 
-section{padding:40px 0;}
-.quiz-q{background:var(--panel); border:2px solid var(--border); border-radius:var(--radius); padding:26px; margin-bottom:22px; box-shadow:0 3px 10px rgba(0,0,0,0.03);}
-.quiz-q-num{font-family:'Fira Code',monospace; color:var(--muted2); font-size:14px; margin-bottom:6px; direction:ltr; text-align:right; font-weight:600;}
-.quiz-q-text { font-size: 19px; font-weight: 700; color: var(--text); }
-.quiz-opts{display:flex; flex-direction:column; gap:10px; margin-top:14px;}
-.quiz-opt{background:var(--panel2); border:2px solid var(--border); border-radius:10px; padding:14px 18px; cursor:pointer; text-align:right; font-size:17px; font-weight:500; transition:all 0.15s;}
-.quiz-opt:hover{border-color:var(--stick); background:#E6DCC8;}
-.quiz-opt.selected{border-color:var(--stick); background:rgba(29,78,216,0.12); font-weight:700;}
-.quiz-opt.correct{background:rgba(5,150,105,0.15) !important; border-color:var(--ok) !important; color:var(--ok) !important; font-weight:700;}
-.quiz-opt.wrong{background:rgba(220,38,38,0.15) !important; border-color:var(--bad) !important; color:var(--bad) !important; font-weight:700;}
-.quiz-opt.disabled{pointer-events:none;}
-.quiz-explain{margin-top:14px; padding:14px; background:var(--panel2); border-radius:10px; font-size:16px; display:none; border-right:4px solid var(--stick); direction: rtl; text-align: right;}
-.quiz-explain.show{display:block;}
-button.btn{background:var(--stick); color:#FFFFFF; border:none; border-radius:10px; padding:14px 28px; font-family:'Heebo', sans-serif; font-weight:700; font-size:18px; cursor:pointer; transition:transform .1s, opacity .15s;}
-button.btn:hover{opacity:0.9;}
-button.btn:active{transform:scale(0.97);}
-button.btn.teacher{background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #FFF;}
-button.btn.track{background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); color: #FFF;}
-.completion{text-align:center; padding:40px 24px; background:var(--panel); border:3px solid var(--ok); border-radius:var(--radius); display:none; margin-top:30px;}
-.completion.show{display:block;}
-.footer-note{text-align:center; color:var(--muted2); font-size:14px; margin-top:50px;}
+.eyebrow{
+  display:inline-block;
+  font-family:'Fira Code', monospace;
+  font-size:14px;
+  letter-spacing:1px;
+  color:var(--stick);
+  background:rgba(29,78,216,0.12);
+  border:1px solid rgba(29,78,216,0.3);
+  padding:6px 16px;
+  border-radius:20px;
+  margin-bottom:14px;
+  direction:ltr;
+  unicode-bidi:isolate;
+  text-align:left;
+  font-weight:600;
+}
+
+h1.title{
+  font-size:40px;
+  margin-bottom:12px;
+  color:var(--text);
+}
+
+h1.title b{
+  color:var(--stick);
+  font-weight:inherit;
+}
+
+.student-card{
+  background:var(--panel);
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px;
+  margin-top:25px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.03);
+  direction:rtl;
+}
+
+.teacher-note{
+  background:#FEF3C7;
+  border-inline-start:5px solid #F59E0B;
+  padding:16px 20px;
+  border-radius:12px;
+  margin-bottom:20px;
+  font-size:17px;
+  color:#78350F;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  direction:rtl;
+  text-align:start;
+}
+
+#studentName{
+  direction:rtl;
+  text-align:start;
+}
+
+.modal-btn{
+  background:#2563EB;
+  color:white;
+  font-weight:bold;
+  padding:12px 24px;
+  border-radius:12px;
+  border:none;
+  cursor:pointer;
+  text-decoration:none;
+  transition:all 0.2s;
+  box-shadow:0 4px 10px rgba(37,99,235,0.3);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:'Heebo', sans-serif;
+  font-size:17px;
+}
+
+.modal-btn:hover{
+  background:#1D4ED8;
+  transform:translateY(-2px);
+  color:white;
+}
+
+/* ============ QUIZ ============ */
+section{
+  padding:40px 0;
+}
+
+.quiz-q{
+  background:var(--panel);
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  padding:26px;
+  margin-bottom:22px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.03);
+  direction:rtl;
+  text-align:start;
+  overflow-wrap:anywhere;
+}
+
+.quiz-q-num{
+  font-family:'Heebo', sans-serif;
+  color:var(--muted2);
+  font-size:14px;
+  margin-bottom:6px;
+  direction:rtl;
+  unicode-bidi:isolate;
+  text-align:start;
+  font-weight:600;
+}
+
+.quiz-q-text{
+  font-size:19px;
+  font-weight:700;
+  color:var(--text);
+  direction:rtl;
+  text-align:start;
+}
+
+.q-index{
+  direction:rtl;
+  unicode-bidi:isolate;
+  display:inline;
+  font-variant-numeric:tabular-nums;
+  margin-inline-end:4px;
+}
+
+.quiz-opts{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:14px;
+}
+
+.quiz-opt{
+  background:var(--panel2);
+  border:2px solid var(--border);
+  border-radius:10px;
+  padding:14px 18px;
+  cursor:pointer;
+  direction:rtl;
+  text-align:start;
+  font-size:17px;
+  font-weight:500;
+  transition:all 0.15s;
+  overflow-wrap:anywhere;
+}
+
+/* אפשרויות טכניות טהורות (IP, טווחים, CIDR, פורטים, אנגלית): כיוון LTR קשיח, יישור נקי לימין הכרטיס */
+.quiz-opt.opt-ltr{
+  direction:ltr;
+  unicode-bidi:isolate;
+  text-align:right;
+  font-family:'Fira Code', monospace;
+  font-size:16.5px;
+  font-weight:500;
+}
+
+.quiz-opt:hover{
+  border-color:var(--stick);
+  background:#E6DCC8;
+}
+
+.quiz-opt.selected{
+  border-color:var(--stick);
+  background:rgba(29,78,216,0.12);
+  font-weight:700;
+}
+
+.quiz-opt.correct{
+  background:rgba(5,150,105,0.15) !important;
+  border-color:var(--ok) !important;
+  color:var(--ok) !important;
+  font-weight:700;
+}
+
+.quiz-opt.wrong{
+  background:rgba(220,38,38,0.15) !important;
+  border-color:var(--bad) !important;
+  color:var(--bad) !important;
+  font-weight:700;
+}
+
+.quiz-opt.disabled{
+  pointer-events:none;
+}
+
+.quiz-explain{
+  margin-top:14px;
+  padding:14px;
+  background:var(--panel2);
+  border-radius:10px;
+  font-size:16px;
+  display:none;
+  border-inline-start:4px solid var(--stick);
+  direction:rtl;
+  text-align:start;
+  overflow-wrap:anywhere;
+}
+
+.quiz-explain.show{
+  display:block;
+}
+
+button.btn{
+  background:var(--stick);
+  color:#FFFFFF;
+  border:none;
+  border-radius:10px;
+  padding:14px 28px;
+  font-family:'Heebo', sans-serif;
+  font-weight:700;
+  font-size:18px;
+  cursor:pointer;
+  direction:rtl;
+  transition:transform .1s, opacity .15s;
+}
+
+button.btn:hover:not(:disabled){opacity:0.9;}
+button.btn:active:not(:disabled){transform:scale(0.97);}
+button.btn:disabled{opacity:0.6; cursor:not-allowed;}
+button.btn.teacher{background:linear-gradient(135deg, #10B981 0%, #059669 100%); color:#FFF;}
+button.btn.track{background:linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); color:#FFF;}
+
+.retry-btn{
+  margin-top:12px;
+  background:#2563EB;
+  color:#FFF;
+  border:none;
+  border-radius:8px;
+  padding:8px 18px;
+  font-family:'Heebo', sans-serif;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+  direction:rtl;
+}
+
+.retry-btn:hover{
+  background:#1D4ED8;
+}
+
+.completion{
+  text-align:center;
+  padding:40px 24px;
+  background:var(--panel);
+  border:3px solid var(--ok);
+  border-radius:var(--radius);
+  display:none;
+  margin-top:30px;
+  direction:rtl;
+}
+
+.completion.show{
+  display:block;
+}
+
+.footer-note{
+  text-align:center;
+  color:var(--muted2);
+  font-size:14px;
+  margin-top:50px;
+  direction:rtl;
+}
 </style>
 </head>
-<body>
+<body dir="rtl">
 
 <!-- TOP NAV HEADER -->
 <div class="top-nav">
@@ -310,7 +660,7 @@ button.btn.track{background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); 
       <div class="dropdown-content">
         <a href="https://drive.google.com/file/d/1ZcMIy8SjhM5IJo0bRwc49oRre2TIzQQi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">📄 דפי עזר כלליים</a>
         <a href="https://drive.google.com/file/d/1FsoHiyyFYIElgTkhWrbIuExRMT-EQ5da/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">🔢 דפי המרות</a>
-        <a href="https://drive.google.com/file/d/1lNQFKlzG3_nNPnp5KbwJ_Qnd12SQOqvz/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">🌐 כתובות IP</a>
+        <a href="https://drive.google.com/file/d/1lNQFKlzG3_nNPnp5KbwJ_Qnd12SQOqvz/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">🌐 כתובות <bdi dir="ltr" class="ltr-tech ltr-nowrap">IP</bdi></a>
       </div>
     </div>
 
@@ -324,7 +674,7 @@ button.btn.track{background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); 
   <div class="progressbar-inner">
     <div class="progressbar-title">📝 מבדק תקשורת רשתות (50 שאלות)</div>
     <div class="steps" id="stepsBar"></div>
-    <div class="progress-pct" id="progressPct">0/50</div>
+    <div class="progress-pct" id="progressPct" dir="ltr">0/50</div>
   </div>
 </div>
 
@@ -332,9 +682,9 @@ button.btn.track{background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); 
 <header class="hero">
   <div class="hero-content">
     <div class="hero-text">
-      <div class="eyebrow">Networking Fundamentals · Sukkot Exam</div>
+      <div class="eyebrow" dir="ltr">Networking Fundamentals · Sukkot Exam</div>
       <h1 class="title">מבדק מסכם: <b>יסודות תקשורת מחשבים</b></h1>
-      <p class="subtitle">הערכת ידע מקיפה בנושאי כתובות IPv4, מסכות רשת, מחלקות, כתובות מיוחדות, כתובות MAC ופרוטוקולי תקשורת.</p>
+      <p class="subtitle">הערכת ידע מקיפה בנושאי כתובות <bdi dir="ltr" class="ltr-tech ltr-nowrap">IPv4</bdi>, מסכות רשת, מחלקות, כתובות מיוחדות, כתובות <bdi dir="ltr" class="ltr-tech ltr-nowrap">MAC</bdi> ופרוטוקולי תקשורת.</p>
     </div>
     <img src="https://lh3.googleusercontent.com/d/1fzqv93VKIW_VT8-e1HdJxBmbU2sFnwlb" alt="אווטר" class="crazy-avatar">
   </div>
@@ -342,167 +692,279 @@ button.btn.track{background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%); 
     <div class="teacher-note">
       <div>
         <b>🌴 לקראת חופשת סוכות הבאה עלינו לטובה!</b><br>
-        המורה <b>סהר</b> והמחנך <b>ענאן</b> גאים בכם מאוד על הדרך, ההשקעה וההתמדה. על אף הקושי והאתגרים המאפיינים את תחילת השנה — הוכחתם רצינות של אלופים. קחו נשימה עמוקה, בהצלחה במבדק וצאו לחופשה בראש מורם! 🌾
+        המורה <b>סהר</b> גאה בכם מאוד על הדרך, ההשקעה וההתמדה. על אף הקושי והאתגרים המאפיינים את תחילת השנה — הוכחתם רצינות של אלופים. קחו נשימה עמוקה, בהצלחה במבדק וצאו לחופשה בראש מורם! 🌾
       </div>
     </div>
 
     <div class="flex flex-col sm:flex-row gap-4 items-center">
-      <label class="font-bold text-lg whitespace-nowrap">שם התלמיד/ה המלא:</label>
-      <input type="text" id="studentName" placeholder="הכנס שם פרטי ומשפחה..." class="w-full p-3 border-2 border-slate-300 rounded-xl font-sans text-lg outline-none focus:border-blue-600 bg-white">
+      <label class="font-bold text-lg whitespace-nowrap" for="studentName">שם התלמיד/ה המלא:</label>
+      <input type="text" id="studentName" dir="rtl" placeholder="הכנס שם פרטי ומשפחה..." class="w-full p-3 border-2 border-slate-300 rounded-xl font-sans text-lg outline-none focus:border-blue-600 bg-white">
     </div>
   </div>
 </header>
 
 <section id="quizSection">
-<div class="flex justify-between items-center mb-6 flex-wrap gap-4">
-  <h2 class="text-2xl font-bold">ענה על כל 50 השאלות:</h2>
-  <div class="flex gap-3">
-    <button class="btn track text-base" onclick="openTrackingSheet()">מעקב 📊</button>
-    <button class="btn teacher text-base" onclick="unlockTeacherAnswers()">כניסת מורה 🎓</button>
+  <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+    <h2 class="text-2xl font-bold">ענה על כל 50 השאלות:</h2>
+    <div class="flex gap-3">
+      <button type="button" class="btn track text-base" onclick="openTrackingSheet()">מעקב 📊</button>
+      <button type="button" class="btn teacher text-base" onclick="unlockTeacherAnswers()">כניסת מורה 🎓</button>
+    </div>
   </div>
-</div>
-<div id="quizContainer"></div>
-<div style="text-align:center; margin-top:35px;">
-  <button class="btn" onclick="submitQuiz()" style="font-size:20px; padding:18px 40px;">הגש מבדק וסנכרן ציון 🚀</button>
-</div>
+  <div id="quizContainer"></div>
+  <div style="text-align:center; margin-top:35px;">
+    <button type="button" class="btn" id="submitBtn" onclick="submitQuiz()" style="font-size:20px; padding:18px 40px;">הגש מבדק וסנכרן ציון 🚀</button>
+  </div>
 </section>
 
-<div class="completion" id="completionBox">
+<div class="completion" id="completionBox" dir="rtl">
   <h2 id="scoreTitle" class="text-3xl font-bold mb-2"></h2>
   <p id="scoreText" class="text-xl text-slate-700 mb-4"></p>
-  <div id="syncStatus" class="text-base font-mono text-blue-700"></div>
+  <div id="syncStatus" class="text-base text-blue-700"></div>
 </div>
 
-<div class="footer-note">מערכת מבדקים דיגיטלית — מורשת סהר & ענאן 2026</div>
+<div class="footer-note">מערכת מבדקים דיגיטלית — מורשת המורה סהר 2026</div>
 </div>
 
 <script>
 const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw6e-ScMwkXfTgyHtHerfqnQnRGBRSQmp40rHITm4lMpOsyoN80JppwQWFQp-qGmkja/exec";
+const TRACKING_SHEET_URL = "https://docs.google.com/spreadsheets/d/1292ubxoH-r6-cytXRR0Dpi_7-vETixehBBRkkQ55-d0/edit?usp=drivesdk";
+const RLM = "\u200F";
 
 /* ============ DROPDOWN FUNCTIONS ============ */
 function toggleDropdown(e) {
   e.stopPropagation();
-  document.getElementById('helpDropdown').classList.toggle('open');
+  document.getElementById("helpDropdown").classList.toggle("open");
 }
 
-document.addEventListener('click', function() {
-  const dropdown = document.getElementById('helpDropdown');
-  if (dropdown) dropdown.classList.remove('open');
+document.addEventListener("click", function() {
+  const dropdown = document.getElementById("helpDropdown");
+  if (dropdown) dropdown.classList.remove("open");
 });
 
+/* ============ BiDi ISOLATION HELPERS ============ */
+const HEBREW_RE = /[\u0590-\u05FF]/;
+
+// מזהה בבטחה ביטויי LTR (כתובות IP, טווחים, CIDR, MAC, משוואות, פורטים, ראשי תיבות ומונחים באנגלית)
+// ללא צורך ב-lookbehind לתאימות מלאה בכל הדפדפנים ו-Google Sites iframes.
+const LTR_TOKEN_RE = /IP:\s*\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?|\d{1,3}(?:\.\d{1,3}){3}\s*-\s*\d{1,3}(?:\.\d{1,3}){3}|[0-9A-Fa-f]{2}(?::[0-9A-Fa-f]{2}){5}|\d{1,3}(?:\.(?:\d{1,3}|x)){1,3}(?:\/\d{1,2})?|\d+\s*-\s*\d+\s*=\s*\d+|\d+-[A-Za-z][A-Za-z0-9-]*(?:\s+[A-Za-z][A-Za-z0-9-]*)*|\/\d{1,2}(?![0-9A-Za-z])|\d+-\d+(?![0-9A-Za-z.])|[A-Za-z][A-Za-z0-9-]*(?:(?:\s*[,\/|]\s*|\s+)(?:[A-Za-z][A-Za-z0-9-]*|\d+(?![0-9A-Za-z.\/])))*/g;
+
+function createLtrBdi(token, forceTech) {
+  const bdi = document.createElement("bdi");
+  bdi.setAttribute("dir", "ltr");
+
+  let isTech = Boolean(forceTech) || /[0-9.:/=\-|]/.test(token) || /^[A-Z]{2,}(?:v\d+)?$/.test(token);
+  if (
+    token === "Connection-oriented" ||
+    token === "Non-routable" ||
+    token === "Real-time" ||
+    token === "3-Way Handshake"
+  ) {
+    isTech = false;
+  }
+  if (/^[A-Za-z]+(?:\s+[A-Za-z]+)+$/.test(token) && !/^Ports?\s+\d/.test(token) && !/^RFC\s+\d/.test(token)) {
+    isTech = false;
+  }
+
+  bdi.className = isTech ? "ltr-tech" : "ltr-en";
+  if (!/\s/.test(token)) {
+    bdi.classList.add("ltr-nowrap");
+  }
+  bdi.textContent = token;
+  return bdi;
+}
+
+// מרנדר טקסט מעורב עברית+אנגלית/מספרים באופן בטוח (createTextNode + <bdi dir="ltr">, ללא innerHTML)
+function appendBidiText(container, text) {
+  LTR_TOKEN_RE.lastIndex = 0;
+  let pos = 0;
+  let match;
+
+  while ((match = LTR_TOKEN_RE.exec(text)) !== null) {
+    const token = match[0];
+
+    // שמירה על קידומות עבריות עם מקף לפני מספר (כגון ב-224)
+    if (
+      /^\d+-\d+$/.test(token) &&
+      match.index >= 2 &&
+      HEBREW_RE.test(text[match.index - 2]) &&
+      text[match.index - 1] === "-"
+    ) {
+      continue;
+    }
+
+    if (match.index > pos) {
+      container.appendChild(document.createTextNode(text.slice(pos, match.index)));
+    }
+    container.appendChild(createLtrBdi(token, false));
+    pos = match.index + token.length;
+  }
+
+  if (pos < text.length) {
+    container.appendChild(document.createTextNode(text.slice(pos)));
+  }
+}
+
 const quizData = [
-  // חלק 1: יסודות IPv4 וביטים
-  { q: "ממה מורכבת כתובת IPv4?", opts: ["32 ביטים (4 בייטים) המופרדים בנקודות", "48 ביטים המיוצגים בהקסדצימלי", "128 ביטים המופרדים בנקודתיים", "64 ביטים המיוצגים בספרות עשרוניות"], correct: 0, explain: "כתובת IPv4 מורכבת מ-32 סיביות (Bits), המחולקות ל-4 אוקטטים (בייטים) של 8 ביטים כל אחד." },
-  { q: "כמה ביטים יש בכתובת פיזית מסוג MAC Address?", opts: ["32 ביטים", "48 ביטים", "64 ביטים", "128 ביטים"], correct: 1, explain: "כתובת MAC מורכבת מ-48 סיביות (6 בייטים) ונצרבת בכרטיס הרשת בשכבה 2." },
-  { q: "מה תפקידה המרכזי של מסכת רשת המשנה (Subnet Mask)?", opts: ["להגדיר את מהירות הגלישה באינטרנט", "להפריד בין חלק הרשת (Network ID) לבין חלק המארח (Host ID) בכתובת IP", "להמיר כתובות IP לכתובות MAC", "לספק כתובות IP אוטומטיות לשרת"], correct: 1, explain: "מסכת הרשת מורה לרכיבי התקשורת אילו ביטים שייכים לרשת ואילו שייכים למארחים." },
-  { q: "מהי מסכת רשת המשנה הדיפולטיבית של פרפיקס /24?", opts: ["255.0.0.0", "255.255.0.0", "255.255.255.0", "255.255.255.255"], correct: 2, explain: "פרפיקס /24 פירושו 24 ביטים דלוקים של 1, שהם 255.255.255.0." },
-  { q: "מהי מסכת רשת המשנה הדיפולטיבית של פרפיקס /16?", opts: ["255.0.0.0", "255.255.0.0", "255.255.255.0", "255.255.255.128"], correct: 1, explain: "פרפיקס /16 פירושו 16 ביטים דלוקים, כלומר 255.255.0.0." },
-  { q: "מהי מסכת רשת המשנה הדיפולטיבית של פרפיקס /8?", opts: ["255.0.0.0", "255.255.0.0", "255.255.255.0", "255.255.255.254"], correct: 0, explain: "פרפיקס /8 מציג 8 ביטים ראשונים דלוקים, כלומר 255.0.0.0." },
+  // חלק 1: יסודות IPv4 וביטים (1-6)
+  {"q": "ממה מורכבת כתובת IPv4?", "opts": ["128 ביטים המופרדים בנקודתיים", "48 ביטים המיוצגים בהקסדצימלי", "32 ביטים (4 בייטים) המופרדים בנקודות", "64 ביטים המיוצגים בספרות עשרוניות"], "correct": 2, "explain": "כתובת IPv4 מורכבת מ-32 סיביות (Bits), המחולקות ל-4 אוקטטים (בייטים) של 8 ביטים כל אחד."},
+  {"q": "כמה ביטים יש בכתובת פיזית מסוג MAC Address?", "opts": ["128 ביטים", "48 ביטים", "32 ביטים", "64 ביטים"], "correct": 1, "explain": "כתובת MAC מורכבת מ-48 סיביות (6 בייטים) ונצרבת בכרטיס הרשת בשכבה 2."},
+  {"q": "מה תפקידה המרכזי של מסכת רשת המשנה (Subnet Mask)?", "opts": ["להגדיר את מהירות הגלישה באינטרנט", "להפריד בין חלק הרשת (Network ID) לבין חלק המארח (Host ID) בכתובת IP", "להמיר כתובות IP לכתובות MAC", "לספק כתובות IP אוטומטיות לשרת"], "correct": 1, "explain": "מסכת הרשת מורה לרכיבי התקשורת אילו ביטים שייכים לרשת ואילו שייכים למארחים."},
+  {"q": "מהי מסכת רשת המשנה הדיפולטיבית של פרפיקס /24?", "opts": ["255.255.255.0", "255.0.0.0", "255.255.0.0", "255.255.255.255"], "correct": 0, "explain": "פרפיקס /24 פירושו 24 ביטים דלוקים של 1, שהם 255.255.255.0."},
+  {"q": "מהי מסכת רשת המשנה הדיפולטיבית של פרפיקס /16?", "opts": ["255.255.0.0", "255.255.255.0", "255.0.0.0", "255.255.255.128"], "correct": 0, "explain": "פרפיקס /16 פירושו 16 ביטים דלוקים, כלומר 255.255.0.0."},
+  {"q": "מהי מסכת רשת המשנה הדיפולטיבית של פרפיקס /8?", "opts": ["255.255.255.0", "255.255.0.0", "255.255.255.254", "255.0.0.0"], "correct": 3, "explain": "פרפיקס /8 מציג 8 ביטים ראשונים דלוקים, כלומר 255.0.0.0."},
 
-  // חלק 2: מחלקות Class A, B, C, D, E
-  { q: "לאיזו מחלקה (Class) שייכת הכתובת 10.50.1.20?", opts: ["Class A", "Class B", "Class C", "Class D"], correct: 0, explain: "כתובות שהאוקטט הראשון שלהן נע בטווח 1-127 (ובפרט 10) שייכות ל-Class A." },
-  { q: "לאיזו מחלקה (Class) שייכת הכתובת 172.16.5.100?", opts: ["Class A", "Class B", "Class C", "Class D"], correct: 1, explain: "כתובות בטווח 128-191 באוקטט הראשון שייכות ל-Class B." },
-  { q: "לאיזו מחלקה (Class) שייכת הכתובת 192.168.10.15?", opts: ["Class A", "Class B", "Class C", "Class D"], correct: 2, explain: "כתובות בטווח 192-223 באוקטט הראשון שייכות ל-Class C." },
-  { q: "מה ייעודה של מחלקה Class D (טווח אוקטט ראשון 224-239)?", opts: ["חלוקה למחשבים פרטיים", "שידור קבוצתי (Multicast)", "ניסויים ומחקר מדעי", "שרתי אינטרנט מרכזיים"], correct: 1, explain: "מחלקה D מיועדת לתעבורת Multicast (שידור מולטיקאסט לקבוצת מקבלים)." },
+  // חלק 2: מחלקות Class A, B, C, D, E (7-10)
+  {"q": "לאיזו מחלקה (Class) שייכת הכתובת 10.50.1.20?", "opts": ["Class C", "Class D", "Class A", "Class B"], "correct": 2, "explain": "כתובות שהאוקטט הראשון שלהן נע בטווח 1-126 (ובפרט 10) שייכות ל-Class A. הטווח 127 שמור ל-Loopback."},
+  {"q": "לאיזו מחלקה (Class) שייכת הכתובת 172.16.5.100?", "opts": ["Class B", "Class D", "Class A", "Class C"], "correct": 0, "explain": "כתובות בטווח 128-191 באוקטט הראשון שייכות ל-Class B."},
+  {"q": "לאיזו מחלקה (Class) שייכת הכתובת 192.168.10.15?", "opts": ["Class B", "Class D", "Class C", "Class A"], "correct": 2, "explain": "כתובות בטווח 192-223 באוקטט הראשון שייכות ל-Class C."},
+  {"q": "מה ייעודה של מחלקה Class D (טווח אוקטט ראשון 224-239)?", "opts": ["חלוקה למחשבים פרטיים", "שידור קבוצתי (Multicast)", "שרתי אינטרנט מרכזיים", "ניסויים ומחקר מדעי"], "correct": 1, "explain": "מחלקה D מיועדת לתעבורת Multicast (שידור מולטיקאסט לקבוצת מקבלים)."},
 
-  // חלק 3: כתובות פרטיות, ציבוריות וגלישה
-  { q: "האם הכתובת הפרטית 192.168.1.50 ניתנת לגלישה ישירה באינטרנט ללא NAT?", opts: ["כן, היא כתובת ציבורית לכל דבר", "לא, כתובות פרטיות אינן נתוביות (Non-routable) באינטרנט הציבורי", "כן, בתנאי שהמסכה היא /24", "רק אם מדובר במחשב נייד"], correct: 1, explain: "כתובות פרטיות (RFC 1918) נחסמות בנתבי האינטרנט ואינן יכולות לגלוש ללא תרגום NAT." },
-  { q: "איזו מהכתובות הבאות היא כתובת IP ציבורית (Public IP) שניתן לגלוש איתה ישירות באינטרנט?", opts: ["10.0.0.1", "172.16.0.1", "8.8.8.8", "192.168.1.1"], correct: 2, explain: "8.8.8.8 היא כתובת ציבורית (שייכת ל-Google DNS). השאר הן כתובות פרטיות." },
-  { q: "מהו טווח הכתובות הפרטיות של Class B?", opts: ["10.0.0.0 - 10.255.255.255", "172.16.0.0 - 172.31.255.255", "192.168.0.0 - 192.168.255.255", "169.254.0.0 - 169.254.255.255"], correct: 1, explain: "טווח הכתובות הפרטיות ב-Class B הוא 172.16.0.0 עד 172.31.255.255." },
+  // חלק 3: כתובות פרטיות, ציבוריות וגלישה (11-13)
+  {"q": "האם הכתובת הפרטית 192.168.1.50 ניתנת לגלישה ישירה באינטרנט ללא NAT?", "opts": ["כן, היא כתובת ציבורית לכל דבר", "רק אם מדובר במחשב נייד", "לא, כתובות פרטיות אינן ניתנות לניתוב (Non-routable) באינטרנט הציבורי", "כן, בתנאי שהמסכה היא /24"], "correct": 2, "explain": "כתובות פרטיות (RFC 1918) נחסמות בנתבי האינטרנט ואינן יכולות לגלוש ללא תרגום NAT."},
+  {"q": "איזו מהכתובות הבאות היא כתובת IP ציבורית (Public IP) שניתן לגלוש איתה ישירות באינטרנט?", "opts": ["192.168.1.1", "8.8.8.8", "172.16.0.1", "10.0.0.1"], "correct": 1, "explain": "8.8.8.8 היא כתובת ציבורית (שייכת ל-Google DNS). השאר הן כתובות פרטיות."},
+  {"q": "מהו טווח הכתובות הפרטיות של Class B?", "opts": ["172.16.0.0 - 172.31.255.255", "169.254.0.0 - 169.254.255.255", "10.0.0.0 - 10.255.255.255", "192.168.0.0 - 192.168.255.255"], "correct": 0, "explain": "טווח הכתובות הפרטיות ב-Class B הוא 172.16.0.0 עד 172.31.255.255."},
 
-  // חלק 4: כתובות מיוחדות והטעיות (APIPA, Loopback, Broadcast)
-  { q: "מחשב קיבל כתובת IP בטווח 169.254.55.12. מה המשמעות?", opts: ["המחשב מחובר בהצלחה לשרת ה-DHCP", "זהו כשל בקבלת IP משרת DHCP והמחשב הקצה לעצמו כתובת APIPA", "המחשב גולש כעת באינטרנט במהירות גבוהה", "הכתובת שייכת לשרת ה-DNS המרכזי"], correct: 1, explain: "כתובת APIPA (169.254.x.x) נוצרת אוטומטית ע\"י מערכת ההפעלה כאשר שרת DHCP אינו זמין." },
-  { q: "האם ניתן לגלוש באינטרנט עם כתובת APIPA (169.254.x.x)?", opts: ["כן, ללא שום מגבלה", "לא, כתובת זו מאפשרת תקשורת מקומית בלבד ואינה נתובית לשרתים חיצוניים", "כן, בתנאי שמבצעים Ping ל-Google", "רק אם משנים את מסכת הרשת ל-/8"], correct: 1, explain: "כתובת APIPA אינה כוללת Default Gateway ולכן לא ניתן לגלוש איתה מחוץ לרשת המקומית." },
-  { q: "מה ייעודה של הכתובת המיוחדת 127.0.0.1?", opts: ["כתובת היעד של שרת Google", "כתובת בדיקה עצמית של כרטיס הרשת (Loopback)", "כתובת ה-Broadcast של הרשת המקומית", "כתובת שרת ה-DHCP הדיפולטיבית"], correct: 1, explain: "127.0.0.1 היא כתובת Loopback המשמשת לבדיקת רכיב התקשורת הפנימי במחשב." },
+  // חלק 4: כתובות מיוחדות והטעיות - APIPA, Loopback (14-16)
+  {"q": "מחשב קיבל את כתובת ה-IP 169.254.55.12. מה המשמעות?", "opts": ["זהו כשל בקבלת IP משרת DHCP והמחשב הקצה לעצמו כתובת APIPA", "המחשב מחובר בהצלחה לשרת ה-DHCP", "המחשב גולש כעת באינטרנט במהירות גבוהה", "הכתובת שייכת לשרת ה-DNS המרכזי"], "correct": 0, "explain": "כתובת APIPA (169.254.x.x) נוצרת אוטומטית ע\"י מערכת ההפעלה כאשר שרת DHCP אינו זמין."},
+  {"q": "האם ניתן לגלוש באינטרנט עם כתובת APIPA (169.254.x.x)?", "opts": ["כן, בתנאי שמבצעים Ping ל-Google", "כן, ללא שום מגבלה", "רק אם משנים את מסכת הרשת ל-/8", "לא, כתובת זו מאפשרת תקשורת מקומית בלבד ואינה ניתבת לשרתים חיצוניים"], "correct": 3, "explain": "כתובת APIPA אינה כוללת Default Gateway ולכן לא ניתן לגלוש איתה מחוץ לרשת המקומית."},
+  {"q": "מה ייעודה של הכתובת המיוחדת 127.0.0.1?", "opts": ["כתובת ה-Broadcast של הרשת המקומית", "כתובת היעד של שרת Google", "כתובת שרת ה-DHCP הדיפולטיבית", "כתובת בדיקה עצמית של כרטיס הרשת (Loopback)"], "correct": 3, "explain": "127.0.0.1 היא כתובת Loopback המשמשת לבדיקת רכיב התקשורת הפנימי במחשב."},
 
-  // חלק 5: חישובי רשת - מזהה רשת, ברודקאסט, כתובת ראשונה
-  { q: "נתונה הכתובת 192.168.10.55/24. מהי כתובת הרשת (Network Address)?", opts: ["192.168.10.0", "192.168.10.1", "192.168.10.255", "192.168.0.0"], correct: 0, explain: "בפרפיקס /24, 3 האוקטטים הראשונים שייכים לרשת והאחרון מתאפס ל-0 עבור כתובת הרשת." },
-  { q: "נתונה הכתובת 192.168.10.55/24. מהי כתובת ה-Broadcast (שידור כולל)?", opts: ["192.168.10.0", "192.168.10.1", "192.168.10.255", "192.168.255.255"], correct: 2, explain: "בכתובת Broadcast כל ביטי המארח נדלקים ל-1, כלומר האוקטט האחרון הופך ל-255." },
-  { q: "נתונה הכתובת 192.168.10.0/24. מהי הכתובת הראשונה שניתן לחלק למחשב (First Usable IP)?", opts: ["192.168.10.0", "192.168.10.1", "192.168.10.2", "192.168.10.254"], correct: 1, explain: "הכתובת הראשונה החוקית לחלוקה هي כתובת הרשת פלוס 1 (192.168.10.1)." },
-  { q: "האם ניתן להגדיר את הכתובת 172.16.0.0/16 ככתובת IP של מחשב קצה?", opts: ["כן, היא כתובת רגילה", "לא, זוהי כתובת רשת (Network Address) ואינה ניתנת לחלוקה למחשב", "כן, בתנאי שהמחשב هو שרת", "רק אם מגדירים DHCP"], correct: 1, explain: "כתובת רשת (שבה כל ביטי המארח הם 0) מיועדת לייצוג הרשת כולה ואינה ניתנת להקצאה למארח." },
-  { q: "האם ניתן להגדיר את הכתובת 10.255.255.255/8 ככתובת IP של מדפסת ברשת?", opts: ["כן, ללא בעיה", "לא, זוהי כתובת Broadcast ואינה ניתנת לחלוקה למכשיר קצה", "כן, בתנאי שהמדפסת מחוברת לסוויטש", "רק אם משתמשים בכבל מוצלב"], correct: 1, explain: "כתובת Broadcast (שבה כל ביטי המארח דלוקים ל-1) מיועדת לשליחה לכל המכשירים ולא למכשיר יחיד." },
+  // חלק 5: חישובי רשת - מזהה רשת, ברודקאסט, כתובת ראשונה (17-21)
+  {"q": "נתונה הכתובת 192.168.10.55/24. מהי כתובת הרשת (Network Address)?", "opts": ["192.168.10.0", "192.168.10.255", "192.168.10.1", "192.168.0.0"], "correct": 0, "explain": "בפרפיקס /24, 3 האוקטטים הראשונים שייכים לרשת והאחרון מתאפס ל-0 עבור כתובת הרשת."},
+  {"q": "נתונה הכתובת 192.168.10.55/24. מהי כתובת ה-Broadcast (שידור כולל)?", "opts": ["192.168.255.255", "192.168.10.255", "192.168.10.1", "192.168.10.0"], "correct": 1, "explain": "בכתובת Broadcast כל ביטי המארח נדלקים ל-1, כלומר האוקטט האחרון הופך ל-255."},
+  {"q": "נתונה הכתובת 192.168.10.0/24. מהי הכתובת הראשונה שניתן לחלק למחשב (First Usable IP)?", "opts": ["192.168.10.0", "192.168.10.254", "192.168.10.1", "192.168.10.2"], "correct": 2, "explain": "הכתובת הראשונה החוקית לחלוקה היא כתובת הרשת פלוס 1 (192.168.10.1)."},
+  {"q": "האם ניתן להגדיר את הכתובת 172.16.0.0/16 ככתובת IP של מחשב קצה?", "opts": ["לא, זוהי כתובת רשת (Network Address) ואינה ניתנת לחלוקה למחשב", "כן, בתנאי שהמחשב הוא שרת", "כן, היא כתובת רגילה", "רק אם מגדירים DHCP"], "correct": 0, "explain": "כתובת רשת (שבה כל ביטי המארח הם 0) מיועדת לייצוג הרשת כולה ואינה ניתנת להקצאה למארח."},
+  {"q": "האם ניתן להגדיר את הכתובת 10.255.255.255/8 ככתובת IP של מדפסת ברשת?", "opts": ["כן, ללא בעיה", "כן, בתנאי שהמדפסת מחוברת לסוויטש", "רק אם משתמשים בכבל מוצלב", "לא, זוהי כתובת Broadcast ואינה ניתנת לחלוקה למכשיר קצה"], "correct": 3, "explain": "כתובת Broadcast (שבה כל ביטי המארח דלוקים ל-1) מיועדת לשליחה לכל המכשירים ולא למכשיר יחיד."},
 
-  // חלק 6: פרוטוקולים, פורטים ו-TCP/UDP
-  { q: "איזה פרוטוקול משמש לצפייה בדפי אינטרנט מאובטח, באיזה פורט הוא עובד ובאיזה פרוטוקול תחבורה?", opts: ["HTTP | Port 80 | UDP", "HTTPS | Port 443 | TCP", "FTP | Port 21 | UDP", "DNS | Port 53 | TCP"], correct: 1, explain: "HTTPS עובד בפורט 443 מעל פרוטוקול התחבורה האמין TCP." },
-  { q: "מהו הפורט והפרוטוקול של שירות התרגום DNS בעת מענה לשאילתות רגילות?", opts: ["Port 53 | UDP", "Port 80 | TCP", "Port 67 | UDP", "Port 22 | TCP"], correct: 0, explain: "DNS משתמש לרוב ב-Port 53 מעל UDP למהירות מרבית." },
-  { q: "איזה פרוטוקול משמש להעברת קבצים, עובד בפורט 21 ומתבסס על TCP?", opts: ["DHCP", "FTP", "SSH", "SNMP"], correct: 1, explain: "FTP (File Transfer Protocol) משתמש בפורט 21 מעל TCP." },
-  { q: "מהם מספרי הפורטים של שירות DHCP (שרת ולקוח) באיזה פרוטוקול תחבורה הם משתמשים?", opts: ["Ports 20/21 | TCP", "Ports 67/68 | UDP", "Ports 110/25 | TCP", "Ports 80/443 | UDP"], correct: 1, explain: "DHCP משתמש בפורטים 67 (שרת) ו-68 (לקוח) מעל פרוטוקול UDP." },
-  { q: "מהו ההבדל המרכזי בין פרוטוקול TCP לפרוטוקול UDP בשכבת התחבורה?", opts: ["TCP איטי ולא אמין, UDP אמין ומאובטח", "TCP מבוסס חיבור ואמין (אישור הגעה), UDP אינו מבוסס חיבור ומהיר", "UDP עובד רק בשכבה 3, TCP בשכבה 7", "אין שום הבדל ביניהם"], correct: 1, explain: "TCP מבטיח הגעת מידע (Connection-oriented), בעוד UDP מעדיף מהירות ללא אישורי הגעה." },
+  // חלק 6: פרוטוקולים, פורטים ו-TCP/UDP (22-26)
+  {"q": "איזה פרוטוקול משמש לצפייה מאובטחת בדפי אינטרנט, באיזה פורט הוא עובד ובאיזה פרוטוקול תחבורה?", "opts": ["FTP | Port 21 | UDP", "HTTPS | Port 443 | TCP", "DNS | Port 53 | TCP", "HTTP | Port 80 | UDP"], "correct": 1, "explain": "HTTPS עובד בפורט 443 מעל פרוטוקול התחבורה האמין TCP."},
+  {"q": "מהם הפורט והפרוטוקול של שירות התרגום DNS בעת מענה לשאילתות רגילות?", "opts": ["Port 22 | TCP", "Port 67 | UDP", "Port 53 | UDP", "Port 80 | TCP"], "correct": 2, "explain": "DNS משתמש לרוב ב-Port 53 מעל UDP למהירות מרבית."},
+  {"q": "איזה פרוטוקול משמש להעברת קבצים, עובד בפורט 21 ומתבסס על TCP?", "opts": ["DHCP", "SNMP", "SSH", "FTP"], "correct": 3, "explain": "FTP (File Transfer Protocol) משתמש בפורט 21 מעל TCP."},
+  {"q": "מהם מספרי הפורטים של שירות DHCP (שרת ולקוח) ובאיזה פרוטוקול תחבורה הם משתמשים?", "opts": ["Ports 110/25 | TCP", "Ports 80/443 | UDP", "Ports 20/21 | TCP", "Ports 67/68 | UDP"], "correct": 3, "explain": "DHCP משתמש בפורטים 67 (שרת) ו-68 (לקוח) מעל פרוטוקול UDP."},
+  {"q": "מהו ההבדל המרכזי בין פרוטוקול TCP לפרוטוקול UDP בשכבת התחבורה?", "opts": ["TCP איטי ולא אמין, UDP אמין ומאובטח", "UDP עובד רק בשכבה 3, TCP בשכבה 7", "TCP מבוסס חיבור ואמין (אישור הגעה), UDP אינו מבוסס חיבור ומהיר", "אין שום הבדל ביניהם"], "correct": 2, "explain": "TCP מבטיח הגעת מידע (Connection-oriented), בעוד UDP מעדיף מהירות ללא אישורי הגעה."},
 
-  // שאלות 26-50
-  { q: "נתונה כתובת IP: 10.0.0.0/8. מהי הכתובת האחרונה שניתן לחלק למחשב (Last Usable IP)?", opts: ["10.0.0.255", "10.255.255.254", "10.255.255.255", "10.0.0.254"], correct: 1, explain: "כתובת ה-Broadcast هي 10.255.255.255, ולכן הכתובת החוקית האחרונה هي 10.255.255.254." },
-  { q: "כמה אוקטטים קיימים בכתובת IPv4?", opts: ["2", "4", "6", "8"], correct: 1, explain: "כתובת IPv4 מכילה 4 אוקטטים (בייטים)." },
-  { q: "כמה ביטים יש בכל אוקטט של כתובת IPv4?", opts: ["4 ביטים", "8 ביטים", "16 ביטים", "32 ביטים"], correct: 1, explain: "אוקטט ביוונית/לטינית פירושו שמונה — כל אוקטט מכיל 8 ביטים." },
-  { q: "מהי הכתובת 192.168.1.255/24?", opts: ["כתובת מנגנון APIPA", "כתובת Broadcast של הרשת", "כתובת IP חוקית למחשב קצה", "כתובת הרשת הראשית"], correct: 1, explain: "בסאבנט /24, סיומת 255 מייצגת את כתובת השידור הכולל (Broadcast)." },
-  { q: "איזה פרוטוקול מאפשר התחברות מרחוק מוצפנת ומאובטחת בפורט 22 (TCP)?", opts: ["Telnet", "SSH", "HTTP", "TFTP"], correct: 1, explain: "SSH (Secure Shell) עובד בפורט 22 TCP ומספק תקשורת מרוחקת מוצפנת." },
-  { q: "איזה פרוטוקול משמש להשתלטות מרוחקת ללא הצפנה (טקסט גלוי) בפורט 23 (TCP)?", opts: ["SSH", "Telnet", "FTP", "HTTPS"], correct: 1, explain: "Telnet מעביר נתונים בטקסט גלוי בפורט 23 TCP (אינו מאובטח)." },
-  { q: "לאיזו מחלקה שייכת הכתובת 224.0.0.1?", opts: ["Class A", "Class B", "Class C", "Class D"], correct: 3, explain: "כתובות המתחילות ב-224 עד 239 שייכות למחלקת Class D (Multicast)." },
-  { q: "מהו טווח הכתובות הפרטיות של Class A?", opts: ["10.0.0.0 - 10.255.255.255", "172.16.0.0 - 172.31.255.255", "192.168.0.0 - 192.168.255.255", "127.0.0.0 - 127.255.255.255"], correct: 0, explain: "טווח הכתובות הפרטיות ב-Class A هو כל טווח ה-10.0.0.0/8." },
-  { q: "מהו טווח הכתובות הפרטיות של Class C?", opts: ["10.0.0.0 - 10.255.255.255", "172.16.0.0 - 172.31.255.255", "192.168.0.0 - 192.168.255.255", "192.168.1.0 - 192.168.1.255"], correct: 2, explain: "טווח הכתובות הפרטיות ב-Class C هو 192.168.0.0 עד 192.168.255.255." },
-  { q: "מחשב מציג IP: 172.20.5.10 עם מסכה 255.255.0.0. מהו מזהה המארח (Host ID)?", opts: ["172.20", "5.10", "172.20.5", "10"], correct: 1, explain: "המסכה 255.255.0.0 (/16) קובעת ששני האוקטטים האחרונים (5.10) שייכים למארח." },
-  { q: "מהו מזהה הרשת (Network ID) בכתובת 10.1.2.3/8?", opts: ["10.0.0.0", "10.1.0.0", "10.1.2.0", "10.1.2.3"], correct: 0, explain: "בפרפיקס /8, רק האוקטט הראשון (10) הוא מזהה הרשת והשאר מתאפסים." },
-  { q: "איזה פרוטוקול בשכבת האפליקציה עובד בפורט 80 (TCP) ומציג אתרי אינטרנט ללא הצפנה?", opts: ["HTTPS", "HTTP", "DNS", "FTP"], correct: 1, explain: "HTTP עובד בפורט 80 TCP ומעביר דפי אינטרנט בטקסט רגיל." },
-  { q: "איזו כתובת מבין הבאות אינה חוקית להגדרה על מחשב קצה?", opts: ["192.168.1.1", "10.10.10.10", "172.16.255.255/16", "172.16.0.1/16"], correct: 2, explain: "172.16.255.255/16 هي כתובת Broadcast של הרשת ולכן לא ניתן להקצותה למחשב." },
-  { q: "כמה ביטים מוקצים לחלק המארח (Host ID) ברשת עם מסכת /24?", opts: ["8 ביטים", "16 ביטים", "24 ביטים", "32 ביטים"], correct: 0, explain: "מתוך 32 ביטים בכתובת, 24 מוקצים לרשת ו-8 ביטים נותרים למארחים (32-24=8)." },
-  { q: "כמה ביטים מוקצים לחלק הרשת (Network ID) בכתובת עם פרפיקס /16?", opts: ["8 ביטים", "16 ביטים", "24 ביטים", "32 ביטים"], correct: 1, explain: "הפרפיקס /16 מציין ישירות כי 16 ביטים מוקצים מזהה הרשת." },
-  { q: "איזה פרוטוקול מספק תקשורת אמינה על ידי לחיצת יד משולשת (3-Way Handshake)?", opts: ["UDP", "TCP", "IP", "ICMP"], correct: 1, explain: "פרוטוקול TCP מקים חיבור אמין באמצעות תהליך SYN, SYN-ACK, ACK." },
-  { q: "איזה פרוטוקול מעדיף זרימת נתונים מהירה ללא השהייה (כגון שיחות וידאו ומשחקי רשת)?", opts: ["TCP", "UDP", "FTP", "SSH"], correct: 1, explain: "UDP אינו ממתין לאישורי הגעה ולכן מתאים לתקשורת בזמן אמת (Real-time)." },
-  { q: "מהי מסכת הרשת בייצוג עשרוני עבור פרפיקס /24?", opts: ["255.0.0.0", "255.255.0.0", "255.255.255.0", "255.255.255.255"], correct: 2, explain: "24 ביטים רצופים של 1 מיוצגים כ-255.255.255.0." },
-  { q: "מה תתרחש במידה ושני מחשבים באותה רשת יקבלו את אותה כתובת IP סטטית?", opts: ["שניהם יגלשו במהירות כפולה", "תתרחש התנגשות כתובות (IP Address Conflict) והתקשורת תשתבש", "הסוויטש יציג נורית כחולה", "שרת ה-DHCP ימחק את הכתובת"], correct: 1, explain: "כתובת IP חייבת להיות ייחודית ברשת. כפילות גורמת לתקלת IP Conflict." },
-  { q: "מהי כתובת ה-Loopback הדיפולטיבית לבדיקת פרוטוקול IP במחשב?", opts: ["0.0.0.0", "127.0.0.1", "255.255.255.255", "192.168.0.1"], correct: 1, explain: "127.0.0.1 משמשת ככתובת בדיקה פנימית בלולאה סגורה (Local Loopback)." },
-  { q: "באיזה אופן מיוצגת כתובת MAC בדרך כלל?", opts: ["4 מספרים עשרוניים המופרדים בנקודות", "12 ספרות הקסדצימליות בזוגות (למשל AA:BB:CC:DD:EE:FF)", "סדרה של 32 אפסים ואחדים", "כתובת טקסטואלית באותיות באנגלית בלבד"], correct: 1, explain: "כתובת MAC מיוצגת ב-6 זוגות של תווים הקסדצימליים (48 ביטים)." },
-  { q: "איזה פרוטוקול תחבורה מפעיל את שירות ה-DNS בעת העברת טבלאות רשת גדולות בין שרתים (Zone Transfer)?", opts: ["UDP", "TCP", "ICMP", "HTTP"], correct: 1, explain: "בעת העברת אזורים (Zone Transfer) נדרשת אמינות ולכן DNS משתמש ב-TCP בפורט 53." },
-  { q: "מהי הכתובת הראשונה החוקית לחלוקה ברשת 10.0.0.0/8?", opts: ["10.0.0.0", "10.0.0.1", "10.0.0.255", "10.1.0.0"], correct: 1, explain: "כתובת הרשת هي 10.0.0.0, והכתובת החוקית הראשונה למארח هي 10.0.0.1." },
-  { q: "איזו כתובת מייצגת את כל המחשבים ברשת המקומית בעת שידור הודעת Broadcast ברמת שכבה 3?", opts: ["0.0.0.0", "255.255.255.255", "127.0.0.1", "192.168.1.0"], correct: 1, explain: "255.255.255.255 هي כתובת ה-Limited Broadcast לכל המארחים בסגמנט." },
-  { q: "מהי הכתובת 0.0.0.0/0 מייצגת בטבלת ניתוב?", opts: ["כתובת המחשב האישי", "ברירת המחדל / הנתיב הדיפולטיבי (Default Route) לכל יעד לא ידוע", "כתובת שרת ה-DHCP", "כתובת רשת חסומה"], correct: 1, explain: "0.0.0.0/0 מייצגת את ה-Default Route השולח תעבורה שאין עבורה מסלול ספציפי." }
+  // חלק 7: חישובים, כתובות מיוחדות ופרוטוקולים נוספים (27-50)
+  {"q": "נתונה כתובת IP: 10.0.0.0/8. מהי הכתובת האחרונה שניתן לחלק למחשב (Last Usable IP)?", "opts": ["10.0.0.254", "10.255.255.255", "10.255.255.254", "10.0.0.255"], "correct": 2, "explain": "כתובת ה-Broadcast היא 10.255.255.255, ולכן הכתובת החוקית האחרונה היא 10.255.255.254."},
+  {"q": "כמה אוקטטים קיימים בכתובת IPv4?", "opts": ["2", "4", "8", "6"], "correct": 1, "explain": "כתובת IPv4 מכילה 4 אוקטטים (בייטים)."},
+  {"q": "כמה ביטים יש בכל אוקטט של כתובת IPv4?", "opts": ["32 ביטים", "8 ביטים", "16 ביטים", "4 ביטים"], "correct": 1, "explain": "אוקטט ביוונית/לטינית פירושו שמונה — כל אוקטט מכיל 8 ביטים."},
+  {"q": "מהי הכתובת 192.168.1.255/24?", "opts": ["כתובת IP חוקית למחשב קצה", "כתובת הרשת הראשית", "כתובת מנגנון APIPA", "כתובת Broadcast של הרשת"], "correct": 3, "explain": "בסאבנט /24, סיומת 255 מייצגת את כתובת השידור הכולל (Broadcast)."},
+  {"q": "איזה פרוטוקול מאפשר התחברות מרחוק מוצפנת ומאובטחת בפורט 22 (TCP)?", "opts": ["Telnet", "HTTP", "TFTP", "SSH"], "correct": 3, "explain": "SSH (Secure Shell) עובד בפורט 22 TCP ומספק תקשורת מרוחקת מוצפנת."},
+  {"q": "איזה פרוטוקול משמש להשתלטות מרוחקת ללא הצפנה (טקסט גלוי) בפורט 23 (TCP)?", "opts": ["SSH", "FTP", "Telnet", "HTTPS"], "correct": 2, "explain": "Telnet מעביר נתונים בטקסט גלוי בפורט 23 TCP (אינו מאובטח)."},
+  {"q": "לאיזו מחלקה שייכת הכתובת 224.0.0.1?", "opts": ["Class A", "Class B", "Class D", "Class C"], "correct": 2, "explain": "כתובות המתחילות ב-224 עד 239 שייכות למחלקת Class D (Multicast)."},
+  {"q": "מהו טווח הכתובות הפרטיות של Class A?", "opts": ["127.0.0.0 - 127.255.255.255", "172.16.0.0 - 172.31.255.255", "192.168.0.0 - 192.168.255.255", "10.0.0.0 - 10.255.255.255"], "correct": 3, "explain": "טווח הכתובות הפרטיות ב-Class A הוא כל טווח ה-10.0.0.0/8."},
+  {"q": "מהו טווח הכתובות הפרטיות של Class C?", "opts": ["192.168.1.0 - 192.168.1.255", "192.168.0.0 - 192.168.255.255", "172.16.0.0 - 172.31.255.255", "10.0.0.0 - 10.255.255.255"], "correct": 1, "explain": "טווח הכתובות הפרטיות ב-Class C הוא 192.168.0.0 עד 192.168.255.255."},
+  {"q": "מחשב מציג IP: 172.20.5.10 עם מסכה 255.255.0.0. מהו מזהה המארח (Host ID)?", "opts": ["172.20.5", "10", "172.20", "5.10"], "correct": 3, "explain": "המסכה 255.255.0.0 (/16) קובעת ששני האוקטטים האחרונים (5.10) שייכים למארח."},
+  {"q": "מהו מזהה הרשת (Network ID) בכתובת 10.1.2.3/8?", "opts": ["10.1.2.0", "10.1.2.3", "10.1.0.0", "10.0.0.0"], "correct": 3, "explain": "בפרפיקס /8, רק האוקטט הראשון (10) הוא מזהה הרשת והשאר מתאפסים."},
+  {"q": "איזה פרוטוקול בשכבת האפליקציה עובד בפורט 80 (TCP) ומציג אתרי אינטרנט ללא הצפנה?", "opts": ["HTTP", "DNS", "HTTPS", "FTP"], "correct": 0, "explain": "HTTP עובד בפורט 80 TCP ומעביר דפי אינטרנט בטקסט רגיל."},
+  {"q": "איזו כתובת מבין הבאות אינה חוקית להגדרה על מחשב קצה?", "opts": ["192.168.1.1", "10.10.10.10", "172.16.255.255/16", "172.16.0.1/16"], "correct": 2, "explain": "172.16.255.255/16 היא כתובת Broadcast של הרשת ולכן לא ניתן להקצותה למחשב."},
+  {"q": "כמה ביטים מוקצים לחלק המארח (Host ID) ברשת עם מסכת /24?", "opts": ["24 ביטים", "16 ביטים", "8 ביטים", "32 ביטים"], "correct": 2, "explain": "מתוך 32 ביטים בכתובת, 24 מוקצים לרשת ו-8 ביטים נותרים למארחים (32-24=8)."},
+  {"q": "כמה ביטים מוקצים לחלק הרשת (Network ID) בכתובת עם פרפיקס /16?", "opts": ["16 ביטים", "8 ביטים", "32 ביטים", "24 ביטים"], "correct": 0, "explain": "הפרפיקס /16 מציין ישירות כי 16 ביטים מוקצים למזהה הרשת."},
+  {"q": "איזה פרוטוקול מספק תקשורת אמינה על ידי לחיצת יד משולשת (3-Way Handshake)?", "opts": ["UDP", "IP", "TCP", "ICMP"], "correct": 2, "explain": "פרוטוקול TCP מקים חיבור אמין באמצעות תהליך SYN, SYN-ACK, ACK."},
+  {"q": "איזה פרוטוקול מעדיף זרימת נתונים מהירה ללא השהייה (כגון שיחות וידאו ומשחקי רשת)?", "opts": ["UDP", "TCP", "FTP", "SSH"], "correct": 0, "explain": "UDP אינו ממתין לאישורי הגעה ולכן מתאים לתקשורת בזמן אמת (Real-time)."},
+  {"q": "מה יתרחש אם שני מחשבים באותה רשת יקבלו את אותה כתובת IP סטטית?", "opts": ["תתרחש התנגשות כתובות (IP Address Conflict) והתקשורת תשתבש", "הסוויטש יציג נורית כחולה", "שניהם יגלשו במהירות כפולה", "שרת ה-DHCP ימחק את הכתובת"], "correct": 0, "explain": "כתובת IP חייבת להיות ייחודית ברשת. כפילות גורמת לתקלת IP Conflict."},
+  {"q": "מהי כתובת ה-Loopback הדיפולטיבית לבדיקת פרוטוקול IP במחשב?", "opts": ["255.255.255.255", "127.0.0.1", "0.0.0.0", "192.168.0.1"], "correct": 1, "explain": "127.0.0.1 משמשת ככתובת בדיקה פנימית בלולאה סגורה (Local Loopback)."},
+  {"q": "באיזה אופן מיוצגת כתובת MAC בדרך כלל?", "opts": ["4 מספרים עשרוניים המופרדים בנקודות", "12 ספרות הקסדצימליות בזוגות (למשל AA:BB:CC:DD:EE:FF)", "סדרה של 32 אפסים ואחדים", "כתובת טקסטואלית באותיות באנגלית בלבד"], "correct": 1, "explain": "כתובת MAC מיוצגת ב-6 זוגות של תווים הקסדצימליים (48 ביטים)."},
+  {"q": "איזה פרוטוקול תחבורה מפעיל את שירות ה-DNS בעת העברת טבלאות רשת גדולות בין שרתים (Zone Transfer)?", "opts": ["UDP", "TCP", "ICMP", "HTTP"], "correct": 1, "explain": "בעת העברת אזורים (Zone Transfer) נדרשת אמינות ולכן DNS משתמש ב-TCP בפורט 53."},
+  {"q": "מהי הכתובת הראשונה החוקית לחלוקה ברשת 10.0.0.0/8?", "opts": ["10.0.0.1", "10.1.0.0", "10.0.0.255", "10.0.0.0"], "correct": 0, "explain": "כתובת הרשת היא 10.0.0.0, והכתובת החוקית הראשונה למארח היא 10.0.0.1."},
+  {"q": "איזו כתובת מייצגת את כל המחשבים ברשת המקומית בעת שידור הודעת Broadcast ברמת שכבה 3?", "opts": ["255.255.255.255", "192.168.1.0", "0.0.0.0", "127.0.0.1"], "correct": 0, "explain": "255.255.255.255 היא כתובת ה-Limited Broadcast לכל המארחים בסגמנט."},
+  {"q": "מה מייצגת הכתובת 0.0.0.0/0 בטבלת ניתוב?", "opts": ["כתובת רשת חסומה", "כתובת המחשב האישי", "כתובת שרת ה-DHCP", "ברירת המחדל / הנתיב הדיפולטיבי (Default Route) לכל יעד לא ידוע"], "correct": 3, "explain": "0.0.0.0/0 מייצגת את ה-Default Route השולח תעבורה שאין עבורה מסלול ספציפי."}
 ];
 
+/* ============ RUNTIME SHUFFLE (Fisher-Yates) ============ */
+function shuffleOptions(data) {
+  data.forEach((item) => {
+    const tagged = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.correct }));
+    for (let i = tagged.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [tagged[i], tagged[j]] = [tagged[j], tagged[i]];
+    }
+    item.opts = tagged.map((entry) => entry.text);
+    item.correct = tagged.findIndex((entry) => entry.isCorrect);
+  });
+}
+
 let userAnswers = {};
+let isSubmitted = false;
+let isTeacherUnlocked = false;
+let lastSubmission = null;
 
 function userAnswersCount() {
   return Object.keys(userAnswers).length;
 }
 
-function renderQuiz(){
+function renderQuiz() {
   const container = document.getElementById("quizContainer");
-  if(!container) return;
+  if (!container) return;
   container.innerHTML = "";
-  quizData.forEach((item, qi)=>{
+
+  quizData.forEach((item, qi) => {
     const qDiv = document.createElement("div");
     qDiv.className = "quiz-q";
+    qDiv.setAttribute("dir", "rtl");
     qDiv.id = "quiz-q-" + qi;
-    
-    let html = `<div class='quiz-q-num'>שאלה ${qi+1} מתוך ${quizData.length}</div><div class='quiz-q-text'>${qi+1}. ${item.q}</div>`;
-    let optsDiv = document.createElement("div");
+
+    const numDiv = document.createElement("div");
+    numDiv.className = "quiz-q-num";
+    numDiv.setAttribute("dir", "rtl");
+    numDiv.textContent = `שאלה ${qi + 1} מתוך ${quizData.length}`;
+    qDiv.appendChild(numDiv);
+
+    const textDiv = document.createElement("div");
+    textDiv.className = "quiz-q-text";
+    textDiv.setAttribute("dir", "rtl");
+
+    const qIdx = document.createElement("span");
+    qIdx.className = "q-index";
+    qIdx.textContent = `${qi + 1}.`;
+    textDiv.appendChild(qIdx);
+    textDiv.appendChild(document.createTextNode(" "));
+    appendBidiText(textDiv, item.q);
+    qDiv.appendChild(textDiv);
+
+    const optsDiv = document.createElement("div");
     optsDiv.className = "quiz-opts";
-    
-    item.opts.forEach((opt, oi)=>{
+
+    item.opts.forEach((opt, oi) => {
+      const isPureLtr = !HEBREW_RE.test(opt);
       const b = document.createElement("div");
-      b.className = "quiz-opt";
-      b.innerHTML = `<span style="display:inline-block; width:100%; text-align:right;">${opt}</span>`;
-      b.onclick = ()=>selectOption(qi, oi);
+      b.className = isPureLtr ? "quiz-opt opt-ltr" : "quiz-opt";
+      b.setAttribute("dir", isPureLtr ? "ltr" : "rtl");
+
+      if (isPureLtr) {
+        const bdi = document.createElement("bdi");
+        bdi.setAttribute("dir", "ltr");
+        bdi.textContent = opt;
+        b.appendChild(bdi);
+      } else {
+        appendBidiText(b, opt);
+      }
+
+      b.onclick = () => selectOption(qi, oi);
       optsDiv.appendChild(b);
     });
-    
-    qDiv.innerHTML = html;
+
     qDiv.appendChild(optsDiv);
-    
+
     const explainDiv = document.createElement("div");
     explainDiv.className = "quiz-explain";
+    explainDiv.setAttribute("dir", "rtl");
     explainDiv.id = "explain-" + qi;
-    explainDiv.textContent = item.explain;
+    appendBidiText(explainDiv, item.explain);
     qDiv.appendChild(explainDiv);
-    
+
     container.appendChild(qDiv);
   });
+
   renderStepsBar();
 }
 
-function selectOption(qi, oi){
+function selectOption(qi, oi) {
+  if (isSubmitted || isTeacherUnlocked) return;
   userAnswers[qi] = oi;
   const opts = document.querySelectorAll("#quiz-q-" + qi + " .quiz-opt");
-  opts.forEach((el, i)=>{
-    if(i === oi){
+  opts.forEach((el, i) => {
+    if (i === oi) {
       el.classList.add("selected");
     } else {
       el.classList.remove("selected");
@@ -511,14 +973,14 @@ function selectOption(qi, oi){
   renderStepsBar();
 }
 
-function renderStepsBar(){
+function renderStepsBar() {
   const bar = document.getElementById("stepsBar");
-  if(!bar) return;
+  if (!bar) return;
   bar.innerHTML = "";
   const total = quizData.length;
   const answeredCount = userAnswersCount();
-  
-  for(let i=0; i<total; i++){
+
+  for (let i = 0; i < total; i++) {
     const d = document.createElement("div");
     d.className = "step" + (userAnswers[i] !== undefined ? " done" : "");
     bar.appendChild(d);
@@ -526,55 +988,129 @@ function renderStepsBar(){
   document.getElementById("progressPct").textContent = `${answeredCount}/${total}`;
 }
 
-async function submitQuiz(){
+function submitQuiz() {
+  if (isSubmitted || isTeacherUnlocked) return;
+
   const studentName = document.getElementById("studentName").value.trim();
-  if(!studentName){
-    alert("אנא הזן את שמך המלא בראש הדף לפני הגשת המבדק!");
+  if (!studentName) {
+    alert(`${RLM}אנא הזן את שמך המלא בראש הדף לפני הגשת המבדק!`);
     document.getElementById("studentName").focus();
     return;
   }
-  
+
+  const unanswered = quizData.length - userAnswersCount();
+  if (unanswered > 0) {
+    const proceed = confirm(`${RLM}נותרו ${unanswered} שאלות ללא מענה. האם להגיש את המבדק בכל זאת?`);
+    if (!proceed) {
+      const firstUnanswered = quizData.findIndex((_, qi) => userAnswers[qi] === undefined);
+      if (firstUnanswered !== -1) {
+        document.getElementById("quiz-q-" + firstUnanswered).scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
+  }
+
+  isSubmitted = true;
+  const submitBtn = document.getElementById("submitBtn");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "המבדק הוגש ✔";
+  document.getElementById("studentName").disabled = true;
+
   let correctCount = 0;
-  quizData.forEach((item, qi)=>{
+  quizData.forEach((item, qi) => {
     const selected = userAnswers[qi];
     const opts = document.querySelectorAll("#quiz-q-" + qi + " .quiz-opt");
-    opts.forEach((el, i)=>{
+    opts.forEach((el, i) => {
       el.classList.add("disabled");
-      if(i === item.correct) el.classList.add("correct");
-      if(selected === i && selected !== item.correct) el.classList.add("wrong");
+      if (i === item.correct) el.classList.add("correct");
+      if (selected === i && selected !== item.correct) el.classList.add("wrong");
     });
-    document.getElementById("explain-"+qi).classList.add("show");
-    if(selected === item.correct) correctCount++;
+    document.getElementById("explain-" + qi).classList.add("show");
+    if (selected === item.correct) correctCount++;
   });
 
   const finalScore = Math.round((correctCount / quizData.length) * 100);
   const box = document.getElementById("completionBox");
-  document.getElementById("scoreTitle").textContent = `כל הכבוד ${studentName}! הציון הסופי שלך: ${finalScore}`;
-  document.getElementById("scoreText").textContent = `ענית נכון על ${correctCount} מתוך ${quizData.length} שאלות (${finalScore}%).`;
-  box.classList.add("show");
-  box.scrollIntoView({ behavior: 'smooth' });
 
+  const scoreTitle = document.getElementById("scoreTitle");
+  scoreTitle.innerHTML = "";
+  scoreTitle.appendChild(document.createTextNode("כל הכבוד "));
+  const nameBdi = document.createElement("bdi");
+  nameBdi.setAttribute("dir", "auto");
+  nameBdi.textContent = studentName;
+  scoreTitle.appendChild(nameBdi);
+  scoreTitle.appendChild(document.createTextNode("! הציון הסופי שלך: "));
+  scoreTitle.appendChild(createLtrBdi(String(finalScore), true));
+
+  const scoreText = document.getElementById("scoreText");
+  scoreText.innerHTML = "";
+  scoreText.appendChild(document.createTextNode("ענית נכון על "));
+  scoreText.appendChild(createLtrBdi(String(correctCount), true));
+  scoreText.appendChild(document.createTextNode(" מתוך "));
+  scoreText.appendChild(createLtrBdi(String(quizData.length), true));
+  scoreText.appendChild(document.createTextNode(" שאלות ("));
+  scoreText.appendChild(createLtrBdi(`${finalScore}%`, true));
+  scoreText.appendChild(document.createTextNode(")."));
+
+  box.classList.add("show");
+  box.scrollIntoView({ behavior: "smooth" });
+
+  lastSubmission = { name: studentName, score: finalScore, correct: correctCount, total: quizData.length };
   syncToGoogleSheet(studentName, finalScore, correctCount, quizData.length);
 }
 
-function syncToGoogleSheet(name, score, correct, total){
+function syncToGoogleSheet(name, score, correct, total) {
   const syncStatus = document.getElementById("syncStatus");
-  syncStatus.textContent = "שולח ציון לגליון המורה...";
-  const payload = { studentName: name, score: score, correctAnswers: correct, totalQuestions: total, timestamp: new Date().toLocaleString('he-IL') };
+  syncStatus.innerHTML = "";
+  syncStatus.textContent = "שולח ציון לגיליון המורה...";
+
+  const payload = {
+    studentName: name,
+    score: score,
+    correctAnswers: correct,
+    totalQuestions: total,
+    timestamp: new Date().toLocaleString("he-IL")
+  };
+
   fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-    method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
   }).then(() => {
-    syncStatus.textContent = "✔ הציון נרשם בהצלחה בגליון האלקטרוני של המורה!";
+    // ב-no-cors התשובה אטומה (opaque), ולכן אי אפשר לוודא קוד HTTP תקין מהשרת.
+    syncStatus.innerHTML = "";
+    syncStatus.appendChild(document.createTextNode("הבקשה לשמירת הציון נשלחה לגיליון המורה. בגלל מגבלת הדפדפן ("));
+    syncStatus.appendChild(createLtrBdi("no-cors", true));
+    syncStatus.appendChild(document.createTextNode(") אין אפשרות לאשר כאן את השמירה בשרת — במידת הצורך מומלץ לוודא מול המורה שהציון הופיע."));
   }).catch(() => {
-    syncStatus.textContent = "הציון מוצג לפניך.";
+    syncStatus.innerHTML = "";
+    syncStatus.appendChild(document.createTextNode("אירעה שגיאת תקשורת בעת שליחת הציון. "));
+    const retryBtn = document.createElement("button");
+    retryBtn.type = "button";
+    retryBtn.className = "retry-btn";
+    retryBtn.textContent = "נסה לשלוח שוב";
+    retryBtn.onclick = () => {
+      if (lastSubmission) {
+        syncToGoogleSheet(lastSubmission.name, lastSubmission.score, lastSubmission.correct, lastSubmission.total);
+      }
+    };
+    syncStatus.appendChild(retryBtn);
   });
 }
 
+/* הערת אבטחה: בדיקת סיסמה בצד לקוח אינה מגנה מפני פתיחת DevTools/צפייה במקור.
+   כדי להגן באמת על התשובות והקישור לגיליון המעקב, יש להעביר את הבדיקה והציון לצד שרת (Google Apps Script). */
 function unlockTeacherAnswers() {
-  const pwd = prompt("הזן סיסמת מורה לצפייה בתשובות הנכונות:");
+  const pwd = prompt(`${RLM}הזן סיסמת מורה לצפייה בתשובות הנכונות:`);
   if (pwd === "sahar") {
+    isTeacherUnlocked = true;
+    const submitBtn = document.getElementById("submitBtn");
+    if (submitBtn && !isSubmitted) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "מצב מורה — התשובות מוצגות";
+    }
     quizData.forEach((item, qi) => {
-      userAnswers[qi] = item.correct;
       const opts = document.querySelectorAll("#quiz-q-" + qi + " .quiz-opt");
       opts.forEach((el, i) => {
         el.classList.add("disabled");
@@ -582,22 +1118,22 @@ function unlockTeacherAnswers() {
       });
       document.getElementById("explain-" + qi).classList.add("show");
     });
-    renderStepsBar();
   } else if (pwd !== null) {
-    alert("סיסמה שגויה!");
+    alert(`${RLM}סיסמה שגויה!`);
   }
 }
 
 function openTrackingSheet() {
-  const pwd = prompt("הזן סיסמת מורה לצפייה בגליון המעקב:");
+  const pwd = prompt(`${RLM}הזן סיסמת מורה לצפייה בגיליון המעקב:`);
   if (pwd === "sahar") {
-    window.open("https://docs.google.com/spreadsheets/d/1292ubxoH-r6-cytXRR0Dpi_7-vETixehBBRkkQ55-d0/edit?usp=drivesdk", "_blank");
+    window.open(TRACKING_SHEET_URL, "_blank", "noopener,noreferrer");
   } else if (pwd !== null) {
-    alert("סיסמה שגויה!");
+    alert(`${RLM}סיסמה שגויה!`);
   }
 }
 
-// הפעלת רינדור השאלות בטעינת הדף
+// ערבוב סדר התשובות ורינדור השאלות בטעינת הדף
+shuffleOptions(quizData);
 renderQuiz();
 </script>
 </body>
